@@ -1,4 +1,4 @@
-# January 2026. 
+# January 2026
 
 I'm starting over, don’t got all my computer equipment with me, so I'm making do with what I have.  
 
