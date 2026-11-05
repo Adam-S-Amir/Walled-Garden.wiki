@@ -36,6 +36,9 @@ My drive setup is pretty chad too. Right now, I'm using a WD Red @ 4TB & a Seaga
 **Chad Moves Made Thus Far:** 6
 
 - [x] Get some sort of NAS up & running
+- [ ] Create an AP/extender
+- [ ] Setup a firewall
+- [ ] Run Tests
 - [x] Use /run/media/ (temp directory) instead of a proper mounting directory
 - [x] Root access to everything
 - [x] Drives running hot with no cooling
