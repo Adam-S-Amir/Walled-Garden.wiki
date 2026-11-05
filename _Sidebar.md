@@ -1,3 +1,4 @@
 - [Home](Home)
+- [Hardware](Hardware)
 - [Changelog](Changelog)
 - [Appendix](Appendix)
