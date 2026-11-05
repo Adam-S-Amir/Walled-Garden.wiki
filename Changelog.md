@@ -1,4 +1,8 @@
-# January 2026
+# Day 0
+
+See [Hardware](Hardware).
+
+# Day 1
 
 I'm starting over, don’t got all my computer equipment with me, so I'm making do with what I have.  
 
@@ -22,7 +26,7 @@ My drive setup is pretty chad too. Right now, I'm using a WD Red @ 4TB & a Seaga
 - |
 - [Roommate's Router]
 - |
-- [My Extender] ← Anyone in the apartment can see everything
+- [Extender] ← Anyone in the apartment can see everything
 - ├── [Laptop]
 - ├── [Phone]
 - ├── [Beelink SER8 - HTPC/NAS]
@@ -40,4 +44,4 @@ My drive setup is pretty chad too. Right now, I'm using a WD Red @ 4TB & a Seaga
 
 **Chad Decisions Fixed:** 0
 
-<!-- **FUTURE CHAD'S NOTE:** This entire setup is a house of cards. Future Chad is going to have a lot of work to do. -->
+**FUTURE CHAD'S NOTE:** This entire setup is a house of cards. Future Chad is going to have a lot of work to do..
