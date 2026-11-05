@@ -12,13 +12,28 @@ I'm such a Chad, I'm not even mounting the drives properly. I’m hosting the NA
 
 My drive setup is pretty chad too. Right now, I'm using a WD Red @ 4TB & a Seagate Portable HDD @ 5TB to host my media. Two different drives, two different USB adapters, no cooling whatsoever (I'm just better). 
 
-**Risk Rating: 🌶️🌶️🌶️🌶️🌶️+ (∞/5)**
-- **Mount Point**: /run/media/user/ → *This is a temp folder, Chad. My data (all 6.5TB) isn't worthy of being mounted.*
-- **Authentication**: Root login only → *Why have one user when you can have ALL the users?*
-- **Network**: TP-Link extender → *Privacy is overrated. Let my whole apartment see all my traffic.*
-- **Cooling**: None → *The heat will get to my drives before a bad actor does.*
-- **Multi-Use Device Factor**: One PC, One NAS, One User, Two Passwords → *Let's make one device handle everything at once, from hosting the NAS to decoding advanced media codecs from said NAS.*
-- **SSH Everywhere**: Ease of use → *As safe as a submarine with a screen door.*
+**Chad Moves Made Thus Far:** 6
+
+- [x] Get some sort of NAS up & running
+- [ ] Create an AP/extender
+- [ ] Setup a firewall
+- [ ] Run Tests
+- [x] Use /run/media/ (temp directory) instead of a proper mounting directory
+- [x] Root access to everything
+- [x] Drives running hot with no cooling
+- [x] Single flat network for everything (no segmentation)
+- [x] No firewall between devices
+
+## FUTURE NOTE
+
+  This entire setup is a house of cards. Obviously this isn't what I want as the end goal of this project to look like. When I'd started this I didn't have all the hardware listed in the [Hardware](wiki). Most of the problems here will be solved much more easily later on. However, I want to note that I intentionally setup Day 1 to be so chaotic. I wanted to quickly demonstrate that it's not difficult to do what I'm doing, from an "in-practice" perspective. With modern hardware and a basic understanding of the terminal, anyone can make a NAS. But the overall health/risk profile such a quick setup can be is what matters most.
+
+Risk Rating: 🌶️🌶️🌶️🌶️🌶️+ (∞/5)
+- Mount Point: /run/media/user/ → *This is a temp folder. My data (all 6.5TB) isn't mounted safely/at all.*
+- Authentication: Root login only → *Why have one user when you can have ALL the users?*
+- Network: TP-Link extender → *Privacy is overrated. Let my whole apartment see all my traffic.*
+- Cooling: None → *The heat will get to my drives before a bad actor does.*
+- SSH Everywhere: Ease of use → *As safe as a submarine with a screen door.*
 
 **Current Network Topology:**
 
@@ -33,18 +48,9 @@ My drive setup is pretty chad too. Right now, I'm using a WD Red @ 4TB & a Seaga
 - │   ├── WD Red 4TB (USB)
 - │   └── Seagate 5TB (USB)
 
-**Chad Moves Made Thus Far:** 6
 
-- [x] Get some sort of NAS up & running
-- [ ] Create an AP/extender
-- [ ] Setup a firewall
-- [ ] Run Tests
-- [x] Use /run/media/ (temp directory) instead of a proper mounting directory
-- [x] Root access to everything
-- [x] Drives running hot with no cooling
-- [x] Single flat network for everything (no segmentation)
-- [x] No firewall between devices
 
-**Chad Decisions Fixed:** 0
 
-**FUTURE CHAD'S NOTE:** This entire setup is a house of cards. Future Chad is going to have a lot of work to do..
+
+
+
