@@ -1,39 +1,39 @@
-# Day 0
+# **Day 0**
 
 See [Hardware](Hardware).
 
-# Day 1
+# **Day 1 (Baseline Configuration, Insecure)**
 
-I'm starting over, don’t got all my computer equipment with me, so I'm making do with what I have.  
+I'm starting over without all my equipment, so this build uses what I have on hand. The goal of Day 1 isn't a good setup, it's a working one. I want to establish a baseline that shows how quickly a NAS can be setup, and how weak the resulting risk profile is. Subsequent entries will address each weakness systematically.
 
-I’m doing this quick and dirty, because I’m such a chad. I don’t have a dedicated PC to host the NAS, **BUT** I do have my HTPC (Beelink SER8 R7, Fedora 43).
+Hardware and roles
 
-I'm such a Chad, I'm not even mounting the drives properly. I’m hosting the NAS straight from the `/run/media/user/` folder. The login to the entire NAS is a root user. Even though the password to the NAS for the root user is different than the root password, it's still a root user. As a matter of fact, all my devices connect to a TP Link extender (**all have SSH enabled**), so anyone on my wifi can see all my traffic. I intend to fix this with an RPi3B+ I have on hand. Additionally, I don’t know when I’ll get my grubby hands on a dedicated PC but I might use an extra RPi3B (different RPi) I have to host the NAS.
+- Beelink SER8, HTPC and temporary NAS host.
 
-My drive setup is pretty chad too. Right now, I'm using a WD Red @ 4TB & a Seagate Portable HDD @ 5TB to host my media. Two different drives, two different USB adapters, no cooling whatsoever (I'm just better). 
+- WD Red 4 TB (USB) and Seagate Portable 5 TB (USB), media storage, two different adapters, no active cooling.
 
-**Chad Moves Made Thus Far:** 6
+- TP-Link extender, shared flat network for all devices in the apartment.
 
-- [x] Get some sort of NAS up & running
-- [ ] Create an AP/extender
-- [ ] Setup a firewall
-- [ ] Run Tests
-- [x] Use /run/media/ (temp directory) instead of a proper mounting directory
-- [x] Root access to everything
-- [x] Drives running hot with no cooling
-- [x] Single flat network for everything (no segmentation)
-- [x] No firewall between devices
+Baseline configuration
 
-## FUTURE NOTE
+- NAS is hosted directly from `/run/media/user/` rather than a proper mount point. This is a temporary directory; the data is not mounted persistently or safely.
 
-  This entire setup is a house of cards. Obviously this isn't what I want as the end goal of this project to look like. When I'd started this I didn't have all the hardware listed in the [Hardware](wiki). Most of the problems here will be solved much more easily later on. However, I want to note that I intentionally setup Day 1 to be so chaotic. I wanted to quickly demonstrate that it's not difficult to do what I'm doing, from an "in-practice" perspective. With modern hardware and a basic understanding of the terminal, anyone can make a NAS. But the overall health/risk profile such a quick setup can be is what matters most.
+- Authentication is root-only. The NAS root password differs from the system root password, but every session still has full control.
 
-Risk Rating: 🌶️🌶️🌶️🌶️🌶️+ (∞/5)
-- Mount Point: /run/media/user/ → *This is a temp folder. My data (all 6.5TB) isn't mounted safely/at all.*
-- Authentication: Root login only → *Why have one user when you can have ALL the users?*
-- Network: TP-Link extender → *Privacy is overrated. Let my whole apartment see all my traffic.*
-- Cooling: None → *The heat will get to my drives before a bad actor does.*
-- SSH Everywhere: Ease of use → *As safe as a submarine with a screen door.*
+- All devices connect through the TP-Link extender. SSH is enabled on every device. The network is flat; there is no segmentation and no firewall between devices.
+
+- Drives run without cooling.
+
+## Future Note
+
+  This configuration is deliberately fragile. The point of Day 1 is to show that standing up a NAS is not difficult with modern hardware and basic terminal familiarity. What matters is the risk profile that results from doing it quickly.
+
+Risk Profile Rating: 🌶️🌶️🌶️🌶️🌶️+ (∞/5)
+- Mount Point: /run/media/user/ → *This is a temp folder. Data is not persistently mounted; a reboot or removal can interrupt access and risk corruption.*
+- Authentication: Root login only → *Any compromise grants full control of the NAS.*
+- Network: TP-Link extender → *Any device on the Wi-Fi can observe or reach any other device.*
+- Cooling: None → *Sustained load can overheat drives and shorten their lifespan.*
+- SSH Everywhere: Ease of use → *Expands the attack surface; weak credentials are a common entry point.*
 
 **Current Network Topology:**
 
@@ -41,16 +41,40 @@ Risk Rating: 🌶️🌶️🌶️🌶️🌶️+ (∞/5)
 - |
 - [Roommate's Router]
 - |
-- [Extender] ← Anyone in the apartment can see everything
+- [TP-Link Extender] ← flat network, all devices visible to each other
 - ├── [Laptop]
 - ├── [Phone]
 - ├── [Beelink SER8 - HTPC/NAS]
 - │   ├── WD Red 4TB (USB)
 - │   └── Seagate 5TB (USB)
 
+# **Day 2 (Building the Network Core)**
 
+Day 1 produced a NAS on a flat network. Day 2 is where the walled garden gets its wall: a virtualized router and firewall running on a dedicated host, with a Wi-Fi uplink and a dual-band access point passed through from physical hardware. The goal was to replace the TP-Link extender with something I controlled end to end.
 
+Hardware added:
 
+| Component | Interface | Role |
+|-----------|-----------|------|
+| Optiplex 7040 | PCIe x16 + x4 slots, M.2 boot, free SATA power lead | Proxmox host |
+| Alfa AWUS036ACM | USB | WAN uplink to roommate's router |
+| StarTech PEXUSB3S44V | PCIe x4, SATA power |PCIe to USB 3.0 for Alfa dongle | 
+| QNAP QWA-AC2600 | PCIe x4 | Dual-band AP, The QNAP card presents as two separate PCI functions for each Qualcomm QCA9984 chip. |
 
+## Part 1
 
+I want this setup to be wireless, as I don't want my network segmentation to be a loud shift. I attempted to setup the network interface for the Optiplex using USB tethering to my phone. This attempt failed at `ping 1.1.1.1`, I decided to quit configuring the USB tethering and instead attempt an offline package install. I downloaded the required .deb files on another machine: `wpasupplicant`, `wireless-tools`, `iw`, `rfkill`, `isc-dhcp-client`, plus dependencies. I then copied them to a USB drive, mounted it on the Optiplex, and ran `dpkg`. Next, I configured `/etc/network/interfaces` to bring up the Alfa as a DHCP client. Finally, I restarted networking and got an address and gateway for Proxmox.
 
+I'd been hit with a problem: `apt update` returned 401 Unauthorized from enterprise.proxmox.com. Proxmox enables the paid enterprise repo by default. Simply adding `Enabled: no` to `pve-enterprise.sources` didn't stop the error. The culprit was a second enterprise repo `ceph.sources`. Disabling Ceph cleared the 401 and let `apt` run. This is worth noting that Proxmox ships two enterprise .sources files and both must be disabled on a subscription-less host such as this one. 
+
+## Part 2
+
+Proxmox can't bridge VMs directly onto a Wi-Fi client interface. The workaround is an internal bridge with no physical ports, plus NAT out through the Alfa. My first attempt used bridge-ports none. ifreload -a then hung indefinitely, and Ctrl+C didn't interrupt it, recovery required a forced reboot. The fix was to give the bridge a dummy port so the link-up wait condition is satisfied. 
+
+When configuring the OpenWRT VM, `qm start 200` failed with `q35 machine model is not enabled`. PCIe passthrough requires the q35 chipset, fixed with `qm set 200 --machine q35`. OpenWrt ships with a single-network default: `eth0` is attached to `br-lan` and serves as the only interface. That layout assumes the router owns the physical uplink on that same bridge. This doesn't fit a virtualized setup where the WAN side has to function on the Proxmox host's NAT. Restructuring meant splitting the two roles across two virtual NICs. `eth0` became the WAN, the host's vmbr1 bridge, while `eth1` was instead attached to `br-lan` and kept the LAN address for downstream clients. The VM had `hostapd` pre-installed, which conflicts with every `wpad` package. To get WPA3 support, `hostapd` was removed, then `wpad-basic-mbedtls` was installed.
+
+## Part 3
+
+Radios were mapped by PCI path. `radio0` was 5GHz, and `radio1` was 2.4GHz. Both broadcast the same SSID. The security type was WPA3-SAE on 5 GHz and WPA2 on 2.4 GHz bands. With both APs running, the phone connected: signal: -42 to -44 dBm, tx bitrate: 5.4 MBit/s, rx bitrate: 24.0 MBit/s. The excellent signal and legacy data rates are the signature of a driver/firmware problem, not an RF problem. Download speeds were around 5 MB/s while uploads were around 150MB/s. The upload being 30–40× faster than download is the key observation, where the Alfa is not the bottleneck rather, the failure is on the QNAP card's transmit path. dmesg reported `ath: EEPROM regdomain: 0x0`. This means that the QNAP card shipped with an unprogrammed regulatory EEPROM which has two consequences. With the mainline `ath10k` driver, the `0x0` value causes the driver to apply a restrictive interpretation of the US domain, marking 5 GHz channels as (no IR) where the radio refuses to transmit as an AP. With the `ath10k-ct` driver, 5 GHz transmission works, but this driver has a documented throughput bug on the `QCA9984` that collapses download while leaving upload intact. The `QNAP QWA-AC2600` is defective for AP use due to a hardware-level EEPROM defect. The Alfa uplink is working correctly and is not implicated. The ~5 Mbps ceiling is a firmware/driver limit on the QNAP card, not a configuration error. 
+
+Due to these problems, the network design will be forced to change temporarily. The Alfa will stay as the WAN uplink. The TP-Link RE615X AX1800 will be connected to the OptiPlex via Ethernet and used as the primary Wi-Fi source in lieu of the QNAP. Unfortunately that means the QNAP will be thrown out and replaced at some point. The TP-Link Extender is not here to stay, as the purpose of this project is a move away from pre-configured units. 
