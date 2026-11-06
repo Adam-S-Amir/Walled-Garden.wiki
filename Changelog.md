@@ -1,6 +1,4 @@
-# **Day 0**
-
-See [Hardware](Hardware).
+# **Day 0 (See [Hardware](Hardware))**
 
 # **Day 1 (Baseline Configuration, Insecure)**
 
