@@ -96,8 +96,7 @@ Risk Profile Rating: (🌶️🌶️🌶️ - -) (3/5)
 - |
 - [Optiplex - Proxmox]
 - ├── [OpenWrt VM] ← Router, firewall, NAT
-- └── [TP-Link Extender] ← AP mode (temporary)
-- |
+- ├── [TP-Link Extender] ← AP mode, temporary
 - ├── [Laptop]
 - ├── [Phone]
 - └── [Other devices]
