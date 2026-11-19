@@ -79,12 +79,12 @@ Due to these problems, the network design will be forced to change temporarily. 
 
 ## Future Note
 
-This is the stepping stones which paved the paths of my later success. Day 2 produced results while displaying limitations the hardware bring alongside. It really sucks when you run these issues, however let's not forget how much progress this proves. The QNAP card turned out to have a hardware level defect and the result is a network core that functions correctly on the routing and firewall side, but can't deliver usable Wi-Fi through the card it was designed around. The TP-Link RE615X is a temporary bridge back to a working AP while the QNAP gets replaced.
+This is the stepping stones which paved the paths of my later success. Day 2 produced results while displaying limitations the hardware bring alongside. It really sucks when you run these issues, however let's not forget how much progress this proves. The QNAP card turned out to have a hardware level defect and the result is a network core that functions correctly on the routing and firewall side, but can't deliver usable Wi-Fi through the card it was designed around. The TP-Link extender is a temporary bridge back to a working AP while the QNAP gets replaced.
 
 Risk Profile Rating: (🌶️🌶️🌶️ - -) (3/5)
 - DNS filtering: Not yet deployed → *Pi-hole is not yet running; all DNS traffic is unfiltered.*
-- NAS: Still on Beelink SER8 → *The dedicated NAS hasn't been configured properly yet.*
-- Network: TP-Link RE615X → *Works, but the goal is to move away from preconfigured units.*
+- NAS: Still on Beelink Mini-PC → *The dedicated NAS hasn't been configured properly yet.*
+- Network: TP-Link Extender → *Works, but the goal is to move away from preconfigured units.*
 
 **Current Network Topology:**
 
@@ -96,7 +96,7 @@ Risk Profile Rating: (🌶️🌶️🌶️ - -) (3/5)
 - |
 - [Optiplex - Proxmox]
 - ├── [OpenWrt VM] ← Router, firewall, NAT
-- └── [TP-Link RE615X AX1800] ← AP mode (temporary)
+- └── [TP-Link Extender] ← AP mode (temporary)
 - |
 - ├── [Laptop]
 - ├── [Phone]
