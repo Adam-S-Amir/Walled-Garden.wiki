@@ -24,9 +24,9 @@ Baseline configuration
 
 ## Future Note
 
-  This configuration is deliberately fragile. The point of Day 1 is to show that standing up a NAS is not difficult with modern hardware and basic terminal familiarity. What matters is the risk profile that results from doing it quickly.
+This configuration is deliberately fragile. The point of Day 1 is to show that standing up a NAS is not difficult with modern hardware and basic terminal familiarity. What matters is the risk profile that results from doing it quickly.
 
-Risk Profile Rating: 🌶️🌶️🌶️🌶️🌶️+ (∞/5)
+Risk Profile Rating: (🌶️🌶️🌶️🌶️🌶️+) (∞/5)
 - Mount Point: /run/media/user/ → *This is a temp folder. Data is not persistently mounted; a reboot or removal can interrupt access and risk corruption.*
 - Authentication: Root login only → *Any compromise grants full control of the NAS.*
 - Network: TP-Link extender → *Any device on the Wi-Fi can observe or reach any other device.*
@@ -76,3 +76,28 @@ When configuring the OpenWRT VM, `qm start 200` failed with `q35 machine model i
 Radios were mapped by PCI path. `radio0` was 5GHz, and `radio1` was 2.4GHz. Both broadcast the same SSID. The security type was WPA3-SAE on 5 GHz and WPA2 on 2.4 GHz bands. With both APs running, the phone connected: signal: -42 to -44 dBm, tx bitrate: 5.4 MBit/s, rx bitrate: 24.0 MBit/s. The excellent signal and legacy data rates are the signature of a driver/firmware problem, not an RF problem. Download speeds were around 5 MB/s while uploads were around 150MB/s. The upload being 30–40× faster than download is the key observation, where the Alfa is not the bottleneck rather, the failure is on the QNAP card's transmit path. dmesg reported `ath: EEPROM regdomain: 0x0`. This means that the QNAP card shipped with an unprogrammed regulatory EEPROM which has two consequences. With the mainline `ath10k` driver, the `0x0` value causes the driver to apply a restrictive interpretation of the US domain, marking 5 GHz channels as (no IR) where the radio refuses to transmit as an AP. With the `ath10k-ct` driver, 5 GHz transmission works, but this driver has a documented throughput bug on the `QCA9984` that collapses download while leaving upload intact. The `QNAP QWA-AC2600` is defective for AP use due to a hardware-level EEPROM defect. The Alfa uplink is working correctly and is not implicated. The ~5 Mbps ceiling is a firmware/driver limit on the QNAP card, not a configuration error. 
 
 Due to these problems, the network design will be forced to change temporarily. The Alfa will stay as the WAN uplink. The TP-Link RE615X AX1800 will be connected to the OptiPlex via Ethernet and used as the primary Wi-Fi source in lieu of the QNAP. Unfortunately that means the QNAP will be thrown out and replaced at some point. The TP-Link Extender is not here to stay, as the purpose of this project is a move away from pre-configured units. 
+
+## Future Note
+
+This is the stepping stones which paved the paths of my later success. Day 2 produced results while displaying limitations the hardware bring alongside. It really sucks when you run these issues, however let's not forget how much progress this proves. The QNAP card turned out to have a hardware level defect and the result is a network core that functions correctly on the routing and firewall side, but can't deliver usable Wi-Fi through the card it was designed around. The TP-Link RE615X is a temporary bridge back to a working AP while the QNAP gets replaced.
+
+Risk Profile Rating: (🌶️🌶️🌶️ - -) (3/5)
+- DNS filtering: Not yet deployed → *Pi-hole is not yet running; all DNS traffic is unfiltered.*
+- NAS: Still on Beelink SER8 → *The dedicated NAS hasn't been configured properly yet.*
+- Network: TP-Link RE615X → *Works, but the goal is to move away from preconfigured units.*
+
+**Current Network Topology:**
+
+- [ISP]
+- |
+- [Roommate's Router]
+- |
+- [Alfa WAN uplink]
+- |
+- [Optiplex - Proxmox]
+- ├── [OpenWrt VM] ← Router, firewall, NAT
+- └── [TP-Link RE615X AX1800] ← AP mode (temporary)
+- |
+- ├── [Laptop]
+- ├── [Phone]
+- └── [Other devices]
